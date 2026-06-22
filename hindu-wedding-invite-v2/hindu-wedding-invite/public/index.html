@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priya & Arjun — Wedding Invitation</title>
+
+  <!-- Google Fonts: Playfair Display + Cormorant Garamond + Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       MUSIC TOGGLE (floating button)
+  ═══════════════════════════════════════════ -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Toggle music">
+    <span class="music-icon">♪</span>
+  </button>
+
+  <!-- Background audio — autoplay with muted fallback trick -->
+  <audio id="bgMusic" loop preload="auto">
+    <!-- Use a royalty-free Indian instrumental from CDN; swap src for your own file -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ═══════════════════════════════════════════
+       LOTUS BACKGROUND DECORATION
+  ═══════════════════════════════════════════ -->
+  <div class="lotus-bg" aria-hidden="true">
+    <svg class="lotus-pattern" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="lotus" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+          <circle cx="50" cy="50" r="2" fill="rgba(212,175,55,0.08)" />
+          <path d="M50 40 Q55 30 50 20 Q45 30 50 40Z" fill="rgba(212,175,55,0.05)" />
+          <path d="M50 40 Q60 35 65 25 Q55 30 50 40Z" fill="rgba(212,175,55,0.05)" />
+          <path d="M50 40 Q40 35 35 25 Q45 30 50 40Z" fill="rgba(212,175,55,0.05)" />
+          <path d="M50 40 Q62 42 68 35 Q58 35 50 40Z" fill="rgba(212,175,55,0.04)" />
+          <path d="M50 40 Q38 42 32 35 Q42 35 50 40Z" fill="rgba(212,175,55,0.04)" />
+        </pattern>
+      </defs>
+      <rect width="200" height="200" fill="url(#lotus)" />
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — HERO / LANDING
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-ornament top" aria-hidden="true">
+      <svg viewBox="0 0 400 60" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="30" x2="150" y2="30" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+        <circle cx="165" cy="30" r="4" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.8"/>
+        <circle cx="180" cy="30" r="6" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.9"/>
+        <path d="M195 30 L200 22 L205 30 L200 38 Z" fill="#D4AF37" opacity="0.8"/>
+        <circle cx="220" cy="30" r="6" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.9"/>
+        <circle cx="235" cy="30" r="4" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.8"/>
+        <line x1="250" y1="30" x2="400" y2="30" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow fade-in-up" style="--delay: 0.1s">— With the blessings of the divine —</p>
+
+      <!-- Inline SVG Ganesha / Om symbol -->
+      <div class="ganesha-symbol fade-in-up" style="--delay: 0.2s" aria-label="Om symbol">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.3"/>
+          <!-- Stylised Om / ॐ using paths -->
+          <text x="60" y="78" text-anchor="middle" font-size="52" fill="#D4AF37" opacity="0.85" font-family="serif">ॐ</text>
+        </svg>
+      </div>
+
+      <h1 class="hero-names fade-in-up" style="--delay: 0.4s">
+        <span class="bride-name" id="brideName">Priya</span>
+        <span class="ampersand">&amp;</span>
+        <span class="groom-name" id="groomName">Arjun</span>
+      </h1>
+
+      <p class="hero-invite-text fade-in-up" style="--delay: 0.6s">
+        Together with their families, joyfully invite you to celebrate their wedding
+      </p>
+
+      <div class="hero-date-badge fade-in-up" style="--delay: 0.8s">
+        <p class="hero-date" id="heroDate">14th December 2025</p>
+        <p class="hero-venue" id="heroVenue">Mumbai, Maharashtra</p>
+      </div>
+
+      <div class="hero-ornament bottom" aria-hidden="true">
+        <svg viewBox="0 0 400 60" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="30" x2="150" y2="30" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+          <circle cx="165" cy="30" r="4" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.8"/>
+          <path d="M180 20 Q190 30 180 40 Q175 30 180 20Z M185 20 Q195 30 185 40 Q180 30 185 20Z" fill="#D4AF37" opacity="0.6"/>
+          <circle cx="205" cy="30" r="4" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.8"/>
+          <line x1="220" y1="30" x2="400" y2="30" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <a href="#events" class="scroll-cta fade-in-up" style="--delay: 1s" aria-label="Scroll to events">
+        <span>Explore the Celebrations</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — COUNTDOWN TIMER
+  ═══════════════════════════════════════════ -->
+  <section class="countdown-section" id="countdown">
+    <div class="section-label">Counting down to the big day</div>
+    <div class="countdown-grid">
+      <div class="countdown-unit">
+        <span class="countdown-number" id="cd-days">00</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="cd-hours">00</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="cd-minutes">00</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="cd-seconds">00</span>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3 — EVENT TIMELINE
+  ═══════════════════════════════════════════ -->
+  <section class="events-section" id="events">
+    <div class="section-header">
+      <div class="section-eyebrow">The Celebrations</div>
+      <h2 class="section-title">Wedding Events</h2>
+      <div class="gold-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Event cards injected by JS from API config -->
+    <div class="events-timeline" id="eventsContainer">
+      <div class="events-loading">Loading celebrations…</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 4 — RSVP
+  ═══════════════════════════════════════════ -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="rsvp-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">We'd love to see you</div>
+        <h2 class="section-title">RSVP</h2>
+        <div class="gold-rule" aria-hidden="true"></div>
+        <p class="rsvp-deadline">Please respond by <strong id="rsvpDeadline">30th November 2025</strong></p>
+      </div>
+
+      <form class="rsvp-form" id="rsvpForm" novalidate>
+        <div class="form-group">
+          <label for="rsvpName">Your Full Name</label>
+          <input type="text" id="rsvpName" name="name" placeholder="e.g. Meera Sharma" required autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label>Will you be attending?</label>
+          <div class="radio-group">
+            <label class="radio-card">
+              <input type="radio" name="attendance" value="yes" required />
+              <span class="radio-face">🎉</span>
+              <span>Joyfully accepts</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="attendance" value="maybe" />
+              <span class="radio-face">🤔</span>
+              <span>Tentatively</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="attendance" value="no" />
+              <span class="radio-face">💐</span>
+              <span>Regretfully declines</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpMessage">A message for the couple <span class="optional">(optional)</span></label>
+          <textarea id="rsvpMessage" name="message" rows="3" placeholder="Wishing you both a lifetime of love…"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="rsvpSubmit">
+          <span class="btn-text">Send RSVP</span>
+          <span class="btn-icon">✨</span>
+        </button>
+
+        <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-names" id="footerNames">Priya &amp; Arjun</div>
+    <div class="footer-date" id="footerDate">14 · 12 · 2025</div>
+    <div class="footer-hashtag" id="footerHashtag">#PriyaWedArjun2025</div>
+    <p class="footer-note">Made with love ❤️</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

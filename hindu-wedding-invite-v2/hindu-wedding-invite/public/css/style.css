@@ -1,0 +1,664 @@
+/* ============================================================
+   HINDU WEDDING INVITATION — STYLESHEET
+   Palette: maroon · gold · cream · turmeric (#C8860A accent strip)
+   Fonts: Playfair Display · Cormorant Garamond · Lato
+   ============================================================ */
+
+/* ── 1. TOKENS ──────────────────────────────────────────────── */
+:root {
+  --gold:          #D4AF37;
+  --gold-light:    #F0D87A;
+  --gold-dim:      rgba(212,175,55,0.18);
+  --turmeric:      #C8860A;
+  --turmeric-pale: #E8A020;
+  --maroon:        #7B1C2E;
+  --maroon-deep:   #50111D;
+  --cream:         #FAF5ED;
+  --cream-dark:    #F0E8D5;
+  --ivory:         #FDFBF5;
+  --text-dark:     #2A1A10;
+  --text-mid:      #6B4B36;
+  --text-light:    #A08060;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Cormorant Garamond', 'Times New Roman', serif;
+  --font-ui:      'Lato', sans-serif;
+
+  --shadow-card: 0 4px 32px rgba(80,17,29,0.10), 0 1px 4px rgba(80,17,29,0.06);
+  --transition: 0.4s cubic-bezier(0.25,0.8,0.25,1);
+}
+
+/* ── 2. RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  background: var(--cream);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ── 3. GREETING BANNER ─────────────────────────────────────── */
+.greeting-banner {
+  background: linear-gradient(90deg, var(--maroon-deep), var(--maroon) 50%, var(--maroon-deep));
+  border-bottom: 1.5px solid var(--gold);
+  padding: 1rem 1.5rem;
+}
+.greeting-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.greeting-namaste { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.greeting-text {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.55;
+}
+.greeting-text strong {
+  font-style: normal;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ── 4. TURMERIC STRIP ──────────────────────────────────────── */
+.turmeric-strip {
+  background: linear-gradient(90deg, var(--turmeric), var(--turmeric-pale) 50%, var(--turmeric));
+  padding: 0.38rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.strip-text {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--maroon-deep);
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ── 5. HERO ────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(212,175,55,0.08) 0%, transparent 65%),
+    linear-gradient(170deg, var(--maroon-deep) 0%, var(--maroon) 55%, #9A2540 100%);
+  overflow: hidden;
+}
+
+/* Subtle lotus texture overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(212,175,55,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(212,175,55,0.05) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Corner lotus decorations */
+.lotus-corner {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  opacity: 0.55;
+}
+.lotus-corner.tl { top: 0;    left: 0;    transform: rotate(0deg); }
+.lotus-corner.tr { top: 0;    right: 0;   transform: rotate(90deg); }
+.lotus-corner.bl { bottom: 0; left: 0;    transform: rotate(270deg); }
+.lotus-corner.br { bottom: 0; right: 0;   transform: rotate(180deg); }
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* Ganpati */
+.ganpati-wrap {
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0);    }
+  50%      { transform: translateY(-8px); }
+}
+.ganpati-svg {
+  width: 160px;
+  height: 176px;
+  filter: drop-shadow(0 0 18px rgba(212,175,55,0.35));
+}
+.ganpati-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.75;
+}
+
+.hero-names {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 28px rgba(0,0,0,0.45);
+}
+.ampersand {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.65em;
+  margin: 0 0.15em;
+  vertical-align: middle;
+}
+
+.hero-tagline {
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  color: var(--cream);
+  opacity: 0.78;
+  font-style: italic;
+  font-weight: 300;
+  max-width: 36ch;
+}
+
+.hero-date-box {
+  margin-top: 0.4rem;
+  border: 1px solid rgba(212,175,55,0.38);
+  padding: 0.7rem 2rem;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(6px);
+}
+.hero-date {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  letter-spacing: 0.07em;
+}
+.hero-venue {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.6;
+  margin-top: 0.2rem;
+}
+
+.hero-hashtag {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  opacity: 0.55;
+}
+
+/* ── 6. LOTUS DIVIDER ───────────────────────────────────────── */
+.lotus-divider {
+  background: var(--ivory);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  overflow: hidden;
+}
+.lotus-divider svg { width: 100%; max-width: 500px; margin: 0 auto; }
+
+/* ── 7. SHARED SECTION STYLES ───────────────────────────────── */
+.section-header { text-align: center; margin-bottom: 3rem; }
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  margin-bottom: 0.4rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 400;
+  color: var(--maroon-deep);
+  line-height: 1.1;
+}
+.gold-rule {
+  width: 80px;
+  height: 1.5px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 0.9rem auto 0;
+}
+
+/* ── 8. EVENTS ──────────────────────────────────────────────── */
+.events-section {
+  padding: 5.5rem 1.5rem;
+  background: var(--ivory);
+}
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.75rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.event-card {
+  background: var(--cream);
+  border: 1px solid rgba(212,175,55,0.22);
+  border-top: 3px solid var(--gold);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  /* scroll-reveal starting state */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease calc(var(--i) * 0.12s),
+              transform 0.65s ease calc(var(--i) * 0.12s),
+              box-shadow var(--transition);
+}
+.event-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 70px; height: 70px;
+  background: radial-gradient(circle at top right, rgba(212,175,55,0.1), transparent 70%);
+  pointer-events: none;
+}
+.event-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.event-card:hover {
+  box-shadow: 0 10px 48px rgba(80,17,29,0.14), 0 2px 8px rgba(80,17,29,0.08);
+  transform: translateY(-4px) !important;
+}
+
+.event-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.event-icon { font-size: 1.8rem; }
+.event-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  line-height: 1.15;
+}
+
+.event-meta {
+  list-style: none;
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.event-meta li {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  line-height: 1.4;
+}
+.meta-dot { color: var(--gold); font-size: 0.5rem; margin-top: 5px; flex-shrink: 0; }
+
+.event-desc {
+  font-size: 0.97rem;
+  color: var(--text-mid);
+  font-style: italic;
+  line-height: 1.6;
+  border-top: 1px solid rgba(212,175,55,0.18);
+  padding-top: 0.75rem;
+}
+
+/* ── 9. COUNTDOWN ───────────────────────────────────────────── */
+.countdown-section {
+  background: linear-gradient(160deg, var(--maroon-deep), var(--maroon));
+  padding: 3.5rem 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+.countdown-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--gold-light);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1.2rem;
+}
+.cd-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  color: var(--gold-light);
+  line-height: 1;
+  font-weight: 700;
+  text-shadow: 0 0 24px rgba(212,175,55,0.35);
+  min-width: 1.8ch;
+  display: block;
+  text-align: center;
+}
+.cd-label {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.45;
+  margin-top: 0.25rem;
+}
+.countdown-sep {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--gold);
+  opacity: 0.35;
+  padding-bottom: 1.2rem;
+  align-self: flex-start;
+  padding-top: 0.5rem;
+}
+
+/* ── 10. RSVP ───────────────────────────────────────────────── */
+.rsvp-section {
+  background: linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+  padding: 5.5rem 1.5rem;
+  position: relative;
+}
+.rsvp-section::before {
+  content:'';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(212,175,55,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.rsvp-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.rsvp-note {
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  color: var(--cream);
+  opacity: 0.6;
+  margin-top: 0.6rem;
+}
+
+.rsvp-form {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.8;
+}
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group textarea {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(212,175,55,0.28);
+  padding: 0.75rem 1rem;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  width: 100%;
+  outline: none;
+  border-radius: 1px;
+  resize: vertical;
+  transition: border-color 0.3s, background 0.3s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(250,245,237,0.3); font-style: italic; }
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.11);
+}
+.optional { color: rgba(250,245,237,0.35); font-size: 0.7rem; text-transform: lowercase; letter-spacing: 0; }
+
+/* Radio cards */
+.radio-group { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+.radio-card {
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.4rem;
+  border: 1px solid rgba(212,175,55,0.22);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--cream);
+  opacity: 0.7;
+  transition: all 0.25s;
+  text-align: center;
+  border-radius: 1px;
+}
+.radio-card input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.radio-card:hover { opacity: 1; border-color: rgba(212,175,55,0.5); }
+.radio-card:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.12);
+  opacity: 1;
+}
+.radio-face { font-size: 1.35rem; }
+
+/* Submit */
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--gold);
+  color: var(--maroon-deep);
+  border: none;
+  padding: 0.9rem 2.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 4px 18px rgba(212,175,55,0.3);
+  align-self: flex-start;
+}
+.submit-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,175,55,0.42);
+}
+.submit-btn:active { transform: translateY(0); }
+
+/* Form feedback (error) */
+.form-feedback.error {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: #F4A0A0;
+  background: rgba(244,160,160,0.1);
+  border: 1px solid rgba(244,160,160,0.25);
+  padding: 0.75rem 1rem;
+  border-radius: 1px;
+}
+
+/* ── 11. RSVP SUCCESS ───────────────────────────────────────── */
+.rsvp-success {
+  text-align: center;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.success-icon { font-size: 3.5rem; animation: bloom 0.8s ease; }
+@keyframes bloom {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  70%  { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.success-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--gold-light);
+  font-weight: 400;
+}
+.success-body {
+  font-size: 1.05rem;
+  color: var(--cream);
+  opacity: 0.82;
+  max-width: 42ch;
+  line-height: 1.65;
+}
+.success-body strong { color: var(--gold-light); }
+.success-message {
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.6;
+  font-size: 1rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+  text-align: left;
+  max-width: 40ch;
+}
+.success-footer {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--cream);
+  opacity: 0.65;
+  line-height: 1.6;
+}
+.success-footer strong { color: var(--gold-light); opacity: 1; }
+.btn-back {
+  margin-top: 0.5rem;
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  border: 1px solid rgba(212,175,55,0.35);
+  padding: 0.6rem 1.5rem;
+  transition: all 0.25s;
+  border-radius: 1px;
+}
+.btn-back:hover { background: rgba(212,175,55,0.08); border-color: var(--gold); }
+
+/* ── 12. FOOTER ─────────────────────────────────────────────── */
+.site-footer {
+  background: var(--maroon-deep);
+  border-top: 1px solid rgba(212,175,55,0.2);
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.footer-lotus { margin-bottom: 0.4rem; opacity: 0.6; }
+.footer-names {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--gold-light);
+  font-style: italic;
+}
+.footer-date {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  opacity: 0.55;
+}
+.footer-hash {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--cream);
+  opacity: 0.35;
+}
+.footer-note {
+  font-size: 0.72rem;
+  color: var(--cream);
+  opacity: 0.2;
+  font-family: var(--font-ui);
+  margin-top: 0.8rem;
+}
+
+/* ── 13. RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .hero { padding: 3.5rem 1rem 3rem; }
+  .lotus-corner { width: 65px; height: 65px; }
+  .ganpati-svg { width: 130px; height: 143px; }
+  .events-section, .rsvp-section { padding: 4rem 1rem; }
+  .countdown-unit { padding: 0.4rem 0.7rem; }
+  .countdown-sep { font-size: 2rem; }
+  .radio-group { flex-direction: column; }
+  .submit-btn { align-self: stretch; }
+  .greeting-inner { flex-direction: column; gap: 0.3rem; }
+}
+
+/* ── 14. REDUCED MOTION ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ganpati-wrap, .strip-text { animation: none !important; }
+  .event-card { opacity: 1 !important; transform: none !important; }
+}

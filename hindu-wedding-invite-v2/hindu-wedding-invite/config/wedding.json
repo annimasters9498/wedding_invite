@@ -1,0 +1,55 @@
+{
+  "couple": {
+    "bride": "Priya",
+    "groom": "Arjun",
+    "hashtag": "#PriyaWedArjun2025"
+  },
+  "weddingDate": "2025-12-14T00:00:00",
+  "venue": {
+    "name": "Taj Palace Banquet Hall",
+    "city": "Mumbai, Maharashtra"
+  },
+  "events": [
+    {
+      "id": "haldi",
+      "name": "Haldi Ceremony",
+      "icon": "🌼",
+      "date": "12th December 2025",
+      "time": "10:00 AM – 1:00 PM",
+      "location": "Sharma Residence, Andheri West, Mumbai",
+      "description": "Join us for the sacred Haldi ritual where turmeric paste is lovingly applied to the bride and groom to bless them with radiance and prosperity before the wedding."
+    },
+    {
+      "id": "sangeet",
+      "name": "Sangeet & Music Night",
+      "icon": "🎶",
+      "date": "12th December 2025",
+      "time": "7:00 PM – 11:00 PM",
+      "location": "Taj Palace Banquet Hall, Ballroom A, Mumbai",
+      "description": "An evening of music, dance, and celebration as both families come together to sing, perform, and rejoice in the union of Priya & Arjun."
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement Ceremony",
+      "icon": "💍",
+      "date": "13th December 2025",
+      "time": "11:00 AM – 3:00 PM",
+      "location": "Taj Palace Banquet Hall, Crystal Room, Mumbai",
+      "description": "The formal exchange of rings as Priya and Arjun make their promise to each other, surrounded by the love of family and closest friends."
+    },
+    {
+      "id": "reception",
+      "name": "Wedding Reception",
+      "icon": "🌹",
+      "date": "14th December 2025",
+      "time": "6:00 PM – 11:00 PM",
+      "location": "Taj Palace Banquet Hall, Grand Ballroom, Mumbai",
+      "description": "The grand celebration of Priya and Arjun's union. Join us for an evening of exquisite cuisine, heartfelt moments, and joyful festivities."
+    }
+  ],
+  "rsvpDeadline": "30th November 2025",
+  "contact": {
+    "email": "rsvp@priyaandarjun.com",
+    "phone": "+91 98765 43210"
+  }
+}
